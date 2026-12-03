@@ -73,23 +73,23 @@
   const svg = $('#dag');
   const coords = $('#coords');
   const NODES = [
-    { id: 'news', c: 0, l: 'News sites', s: 'News', t: 'IPO · funding · CXO' },
+    { id: 'news', c: 0, l: 'News feeds', s: 'News', t: '24 sources · daily' },
     { id: 'sheets', c: 0, l: 'Google Sheets', s: 'Sheets', t: 'hand-maintained' },
-    { id: 'aws', c: 0, l: 'AWS', s: 'AWS', t: 'queried with SQL' },
+    { id: 'aws', c: 0, l: 'AWS · Azure', s: 'Cloud', t: 'S3 · Blob · SQL' },
     { id: 'users', c: 0, l: 'Users', s: 'Users', t: 'orders · forms' },
     { id: 'py', c: 1, l: 'Python', s: 'Python', t: 'scrape · clean' },
     { id: 'gas', c: 1, l: 'Apps Script', s: 'Script', t: 'emailers · triggers' },
-    { id: 'duck', c: 1, l: 'DuckDB', s: 'DuckDB', t: 'one KPI config' },
+    { id: 'duck', c: 1, l: 'DuckDB · SQLite', s: 'SQL', t: 'one KPI config' },
     { id: 'pg', c: 1, l: 'Postgres + RLS', s: 'Postgres', t: 'rules in the DB' },
     { id: 'leads', c: 2, l: 'Lead sheet', s: 'Leads', t: 'for sales' },
     { id: 'mail', c: 2, l: 'Emailers', s: 'Emails', t: 'send themselves' },
     { id: 'dash', c: 2, l: 'Dashboards', s: 'Dashbrd', t: 'in Sheets · Streamlit' },
-    { id: 'app', c: 2, l: 'Live apps', s: 'Apps', t: 'rehaul · tailortex' },
+    { id: 'app', c: 2, l: 'Live apps', s: 'Apps', t: 'rehaul · eios · tailortex' },
   ];
   const EDGES = [
     ['news', 'py'], ['sheets', 'gas'], ['sheets', 'duck'], ['aws', 'gas'], ['users', 'pg'],
     ['py', 'leads'], ['gas', 'mail'], ['gas', 'dash'],
-    ['duck', 'dash'], ['duck', 'mail'], ['pg', 'dash'], ['pg', 'app'],
+    ['duck', 'dash'], ['duck', 'mail'], ['duck', 'app'], ['aws', 'duck'], ['pg', 'dash'], ['pg', 'app'],
   ];
   const COLS = ['SOURCES', 'TRANSFORM', 'SERVE'];
   let pkts = [], mode = '', dagVisible = true;
@@ -254,33 +254,34 @@
     }, () => { set(4); log.add('ok', 'requested → reserved → paid → shipped → delivered'); log.add('er', 'second order on same listing: listing_not_available'); });
   })();
 
-  /* PBB Signals */
+  /* News Signals */
   (() => {
     const root = $('#sig'); if (!root) return;
     const body = $('#sigrows', root);
     const log = logger($('#siglog', root), 6);
     const ITEMS = [
-      { h: 'Northwind Labs files DRHP for ₹1,200 cr IPO', c: 'Northwind Labs', k: 'ipo', s: 'IPO', w: 'going public' },
-      { h: 'Contoso raises $40M Series C', c: 'Contoso', k: 'fund', s: 'Funding', w: 'new capital' },
-      { h: 'Fabrikam to hire 500 engineers in Pune', c: 'Fabrikam', k: 'hire', s: 'Hiring', w: 'headcount up' },
-      { h: 'Tailspin Toys appoints new CHRO', c: 'Tailspin Toys', k: 'cxo', s: 'CXO change', w: 'new decision-maker' },
+      { h: 'Northwind Labs files DRHP for ₹1,200 cr IPO', c: 'Northwind Labs', k: 'ipo', s: 'IPO / DRHP', b: 'A · this week', sc: '0.91' },
+      { h: 'Contoso raises $40M Series C', c: 'Contoso', k: 'fund', s: 'Funding', b: 'A · this week', sc: '0.84' },
+      { h: 'Fabrikam names new CFO', c: 'Fabrikam', k: 'cxo', s: 'New CXO', b: 'B · this month', sc: '0.66' },
+      { h: 'Tailspin Toys to open ₹300 cr plant in Pune', c: 'Tailspin Toys', k: 'hire', s: 'Expansion', b: 'B · this month', sc: '0.61' },
     ];
     const row = (it, flash) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${it.c}</td><td><span class="sig ${it.k}">${it.s}</span></td><td>${it.w}</td>`;
+      tr.innerHTML = `<td>${it.c}</td><td><span class="sig ${it.k}">${it.s}</span></td><td>${it.b}</td>`;
       if (flash) tr.classList.add('flash');
-      body.appendChild(tr);
+      body.insertBefore(tr, body.firstChild);
     };
     runner(root, async (sleep) => {
       body.innerHTML = ''; log.clear(); await sleep(500);
-      log.add('cmd', '› scrape   news sources'); await sleep(700);
+      log.add('cmd', '› fetch    24 sources · 652 headlines'); await sleep(700);
+      log.add('cmd', '› dedupe   clustered → 118 stories'); await sleep(700);
       for (const it of ITEMS) {
         log.add('', `  "${it.h}"`); await sleep(650);
-        log.add('ok', `    → ${it.s.toLowerCase()} · write to sheet`); row(it, true); await sleep(900);
+        log.add('ok', `    → ${it.s.toLowerCase()} · score ${it.sc} · band ${it.b[0]}`); row(it, true); await sleep(900);
       }
-      log.add('ok', '› done     4 new signals for sales');
+      log.add('ok', '› publish  new rows on top · team columns untouched');
       await sleep(4200);
-    }, () => { ITEMS.forEach((it) => row(it, false)); log.add('ok', '4 new signals for sales'); });
+    }, () => { ITEMS.forEach((it) => row(it, false)); log.add('ok', 'new rows on top · team columns untouched'); });
   })();
 
   /* EIOS pipeline */
@@ -288,15 +289,16 @@
     const root = $('#eiosp'); if (!root) return;
     const rows = $$('#cells tr', root), outs = $$('#outs li', root);
     const ck = $('#checks', root), cb = $('#checkbar', root);
-    const final = () => { rows.forEach((r) => r.classList.add('on')); outs.forEach((o) => o.classList.add('on')); ck.textContent = '176/176'; cb.style.width = '100%'; };
+    const N = 85;
+    const final = () => { rows.forEach((r) => r.classList.add('on')); outs.forEach((o) => o.classList.add('on')); ck.textContent = `${N}/${N}`; cb.style.width = '100%'; };
     runner(root, async (sleep) => {
       rows.forEach((r) => r.classList.remove('on')); outs.forEach((o) => o.classList.remove('on'));
-      ck.textContent = '0/176'; cb.style.width = '0%';
+      ck.textContent = `0/${N}`; cb.style.width = '0%';
       await sleep(600);
       for (const r of rows) { r.classList.add('on'); await sleep(520); }
       await sleep(300);
-      for (let i = 0; i <= 176; i += 4) { const v = Math.min(176, i); ck.textContent = `${v}/176`; cb.style.width = (v / 176 * 100) + '%'; await sleep(28); }
-      ck.textContent = '176/176'; cb.style.width = '100%';
+      for (let i = 0; i <= N; i += 2) { const v = Math.min(N, i); ck.textContent = `${v}/${N}`; cb.style.width = (v / N * 100) + '%'; await sleep(40); }
+      ck.textContent = `${N}/${N}`; cb.style.width = '100%';
       await sleep(400);
       for (const o of outs) { o.classList.add('on'); await sleep(380); }
       await sleep(3600);

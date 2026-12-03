@@ -34,7 +34,7 @@
     <a href="#work">Work</a>
     <a href="#analysis">Analysis</a>
     <a href="#experience">Experience</a>
-    <a href="resume.pdf?v=20261109" class="ext">Resume</a>
+    <a href="resume.pdf?v=20261203" class="ext">Resume</a>
   </nav>
   <p class="status"><i></i>Open to DA / DE roles</p>
 </header>
@@ -45,7 +45,7 @@
 <section class="hero">
   <div class="shell">
     <div class="hero-meta mono">
-      <span>PORTFOLIO / REV 2026.11</span>
+      <span>PORTFOLIO / REV 2026.12</span>
       <span class="hide-sm">GURUGRAM · 28.46°N 77.03°E</span>
       <span>IST <b id="clock">--:--:--</b></span>
     </div>
@@ -58,10 +58,10 @@
     <div class="hero-grid">
       <p class="hero-lede rv">I build the <span class="hl">pipelines</span> and <span class="hl">reporting systems</span> behind the numbers, and small products that run themselves.</p>
       <div class="hero-copy rv">
-        <p>Business analyst at <b>Policybazaar for Business</b>. I work between the data and the people who act on it: stakeholder management, fraud analysis, revenue strategy, and automation. That means emailers in Apps Script, dashboards that update themselves inside Google Sheets, <b>EIOS</b>, which makes every report agree on the same number, and <b>PBB Signals</b>, a scraper that tells sales which companies to call this week.</p>
+        <p>Business analyst at <b>Policybazaar for Business</b>. I work between the data and the people who act on it: stakeholder management, fraud analysis, revenue strategy, and automation. That means emailers in Apps Script, dashboards that update themselves inside Google Sheets, <b>EIOS</b>, which makes every report agree on the same number, and <b>News Signals</b>, which reads the business news each morning and tells sales which companies to call this week.</p>
         <div class="cta">
           <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="resume.pdf?v=20261109">Resume <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="resume.pdf?v=20261203">Resume <span aria-hidden="true">↗</span></a>
           <a class="btn" href="mailto:piiyush2004@gmail.com">piiyush2004@gmail.com</a>
         </div>
       </div>
@@ -70,13 +70,13 @@
 
   <figure class="dag-wrap shell rv" aria-label="Diagram of the data flow I work with: sources, transform, serve.">
     <div class="fig-head mono"><span>FIG. 00 · HOW DATA MOVES THROUGH WHAT I BUILD</span><span class="hide-sm" id="coords">X 0000 · Y 0000</span></div>
-    <svg id="dag" role="img" aria-label="Sources (news sites, Google Sheets, AWS, users) flow into Python, Apps Script, DuckDB and Postgres, which serve a sales lead sheet, emailers, dashboards and live apps."></svg>
+    <svg id="dag" role="img" aria-label="Sources (news feeds, Google Sheets, AWS and Azure, users) flow into Python, Apps Script, DuckDB or SQLite, and Postgres, which serve a sales lead sheet, emailers, dashboards and live apps."></svg>
     <figcaption class="mono">hover a node to trace its edges</figcaption>
   </figure>
 
   <div class="shell stats">
-    <div class="stat rv"><b data-count="4">0</b><span>buying signals PBB Signals watches the news for: IPO, funding, hiring, CXO change</span></div>
-    <div class="stat rv"><b data-count="29">0</b><span>KPI definitions behind every EIOS report</span></div>
+    <div class="stat rv"><b data-count="650" data-prefix="~">~0</b><span>headlines News Signals reads every morning, from 24 sources</span></div>
+    <div class="stat rv"><b data-count="67">0</b><span>KPI definitions across six teams in EIOS Cloud, one source of truth</span></div>
     <div class="stat rv"><b data-count="74">0</b><span>tests gate every Rehaul deploy (25 unit, 49 pgTAP)</span></div>
     <div class="stat rv"><b data-count="0" data-prefix="₹">₹0</b><span>a month to run Rehaul in production</span></div>
   </div>
@@ -87,7 +87,7 @@
   <header class="sec-head rv">
     <p class="mono idx">§01</p>
     <h2>Selected work</h2>
-    <p class="mono note">5 systems · 2 live · 2 open source</p>
+    <p class="mono note">5 systems · 4 live · 4 open source</p>
   </header>
 
   <!-- REHAUL -->
@@ -123,71 +123,79 @@
     </div>
   </article>
 
-  <!-- PBB SIGNALS -->
+  <!-- NEWS SIGNALS -->
   <article class="proj rv flip" id="signals">
     <div class="proj-text">
-      <p class="mono kicker"><span>02</span> BUILT AT WORK · LEAD GENERATION · 2026</p>
-      <h3>PBB Signals</h3>
-      <p class="sub">Tells the sales team which companies to call, and why now.</p>
-      <p>Corporate insurance is easiest to sell when a company is changing. One that has just raised money, filed for an IPO, announced a hiring push or brought in a new CXO is a good time to start a conversation about employee cover. Spotting those moments by reading the news doesn't scale.</p>
-      <p>PBB Signals scrapes news sources in Python for those four events and writes each one to a shared Google Sheet. A salesperson opens the sheet and has a way in that's specific to that company and that week.</p>
+      <p class="mono kicker"><span>02</span> OPEN SOURCE · LEAD GENERATION · 2026</p>
+      <h3>News Signals</h3>
+      <p class="sub">Reads the business news every morning and tells sales which companies to call, and why now.</p>
+      <p>A company that has just raised money, filed for an IPO, hired a new CFO, announced a plant or won a large contract is about to spend. Finding those moments by reading the news doesn't scale, so this does it every day and puts the result where the sales team already works: a Google Sheet.</p>
+      <p>It started as an internal tool I built at Policybazaar for Business to find corporate insurance leads. The open-source version is general: what each event means for a sales motion lives in a playbook file, so the same engine works for any team that sells to companies.</p>
       <ul class="facts">
-        <li><b>Four signal types:</b> IPO, funding round, hiring expansion, CXO change.</li>
-        <li><b>Where sales already works.</b> Signals land in a Google Sheet, so there's no new tool to learn.</li>
-        <li><b>A reason to call, not just a name.</b> Each row pairs a company with what just happened there.</li>
+        <li><b>24 sources, ~650 headlines a run.</b> RSS feeds and Google News queries, with retries and backoff. Fetching is the only part that touches the network.</li>
+        <li><b>The same story once.</b> URLs are canonicalised, then syndicated and reworded copies are clustered by shingle and content-word Jaccard. Cluster size counts as corroboration.</li>
+        <li><b>Rule-based, no LLM.</b> 13 trigger types with sanity checks, and the company is found as the headline's subject. A quality gate drops about 80% of rows, because a sales team trusts a short list.</li>
+        <li><b>Scored and banded</b> by trigger weight, recency, source and deal size, from A (act this week) to D. New rows go on top, and the team's own columns are never overwritten.</li>
       </ul>
-      <p class="stack mono">Python · web scraping · Google Sheets</p>
-      <p class="links"><span class="mono muted">Built at Policybazaar for Business, so the code isn't public.</span></p>
+      <p class="stack mono">Python · RSS · Google News · Google Sheets API · GitHub Actions · pytest</p>
+      <p class="links"><a class="btn primary" href="https://docs.google.com/spreadsheets/d/1qewLrcuTApVHTyUVt5aaX2TaSbvkOA3Y1S7ZMinE-Bg/edit?gid=0">Open live sheet <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/piiuushh/news-signals_Insurance">GitHub <span aria-hidden="true">↗</span></a></p>
     </div>
 
-    <div class="panel" id="sig" aria-label="Animated PBB Signals run: news headlines scraped and written to the sales sheet with a signal type">
-      <div class="panel-bar mono"><span>pbb-signals · scrape run</span><span class="live"><i></i>illustrative headlines</span></div>
+    <div class="panel" id="sig" aria-label="Animated News Signals run: headlines fetched, deduplicated, classified, scored and written to the sales sheet">
+      <div class="panel-bar mono"><span>news-signals · daily run</span><span class="live"><i></i>illustrative headlines</span></div>
       <pre class="log mono" id="siglog"></pre>
       <table class="sheet mono">
-        <thead><tr><th>Company</th><th>Signal</th><th>Why call</th></tr></thead>
+        <thead><tr><th>Company</th><th>Trigger</th><th>Band</th></tr></thead>
         <tbody id="sigrows"></tbody>
       </table>
     </div>
   </article>
 
-  <!-- EIOS -->
+  <!-- EIOS / EIOS CLOUD -->
   <article class="proj rv" id="eios">
     <div class="proj-text">
-      <p class="mono kicker"><span>03</span> BUILT AT WORK · REPORTING · 2026</p>
-      <h3>EIOS</h3>
-      <p class="sub">One definition of every KPI, and every report built from it.</p>
-      <p>When the same metric is calculated separately for a dashboard, an email and an Excel pack, the three drift apart. EIOS pulls four hand-maintained Google Sheets into DuckDB, cleans them once, and generates every output from a single config of 29 KPI definitions. If a number changes, it changes everywhere.</p>
-      <p>The hard part was the input. Dates come in mixed formats, rows are ragged, and amounts are stored as text with currency symbols. The cleaning layer handles each case, and 176 offline checks verify the numbers before anything goes out. The Excel packs keep live formulas, so anyone can trace a number back to its inputs.</p>
-      <p class="stack mono">Python · SQL · DuckDB · Parquet · Streamlit · Excel</p>
-      <p class="links"><span class="mono muted">Built at Policybazaar for Business, so the code isn't public.</span></p>
+      <p class="mono kicker"><span>03</span> BUILT AT WORK · REBUILT IN PUBLIC · LIVE · 2026</p>
+      <h3>EIOS Cloud</h3>
+      <p class="sub">One definition of every KPI, every report built from it, and questions answered in plain English.</p>
+      <p>When the same metric is calculated separately for a dashboard, an email and an Excel pack, the three drift apart. At Policybazaar for Business I built EIOS: it loads hand-maintained Google Sheets into DuckDB, cleans them once, and generates every output from one config of 29 KPI definitions, checked by 176 offline tests. That code stays private.</p>
+      <p><b>EIOS Cloud</b> is the public rebuild, on a fictional company's data and wider in scope. Eight datasets, in the export formats of Excel, Google Sheets, AWS S3 and Azure Blob, are each read as that system writes them, cleaned (every fix is counted and shown), and loaded into one SQLite warehouse with 67 KPI definitions across sales, finance, subscriptions, HR, marketing and support.</p>
+      <ul class="facts">
+        <li><b>English to SQL with a local model.</b> Ollama, running on the viewer's own machine, turns a question into a query plan constrained by a JSON schema. EIOS compiles it through the KPI definitions, so the answer matches the dashboard. There are no API keys anywhere.</li>
+        <li><b>No fan-out.</b> A question across sources, like tickets and revenue per customer, becomes one CTE per source joined on the key.</li>
+        <li><b>Aligned periods.</b> Indian fiscal year. "Vs last year" compares the same days, and positions like headcount, MRR and receivables are measured at each month end.</li>
+        <li><b>Read-only by construction.</b> Model-written SQL passes a single-SELECT guard on a <code>query_only</code> connection. 85 offline checks print the values they compare.</li>
+      </ul>
+      <p class="stack mono">TypeScript · Next.js · SQLite (sql.js) · Ollama · SheetJS · Recharts · Vercel</p>
+      <p class="links"><a class="btn primary" href="https://eios-cloud.vercel.app">Open live demo <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/piiuushh/eios-cloud">GitHub <span aria-hidden="true">↗</span></a></p>
     </div>
 
-    <div class="panel" id="eiosp" aria-label="Animated EIOS pipeline: messy cells cleaned, checks run, outputs generated">
-      <div class="panel-bar mono"><span>eios · build run</span><span class="live"><i></i>illustrative input</span></div>
+    <div class="panel" id="eiosp" aria-label="Animated EIOS Cloud pipeline: messy cells from four systems cleaned, checks run, outputs generated">
+      <div class="panel-bar mono"><span>eios-cloud · sync run</span><span class="live"><i></i>dummy data</span></div>
       <div class="ep-cols">
         <div class="ep-col">
-          <p class="mono ep-h">IN · 4 SHEETS</p>
+          <p class="mono ep-h">IN · 4 SYSTEMS · 8 SOURCES</p>
           <table class="cells mono" id="cells">
-            <tr><td class="raw">03/11/2026</td><td class="arr">→</td><td class="clean">2026-11-03</td></tr>
-            <tr><td class="raw">3-Nov-26</td><td class="arr">→</td><td class="clean">2026-11-03</td></tr>
-            <tr><td class="raw">₹4,50,000</td><td class="arr">→</td><td class="clean">450000.00</td></tr>
-            <tr><td class="raw">" 450000 "</td><td class="arr">→</td><td class="clean">450000.00</td></tr>
-            <tr><td class="raw">ragged row</td><td class="arr">→</td><td class="clean warn">flagged</td></tr>
+            <tr><td class="raw">₹ 1,23,450</td><td class="arr">→</td><td class="clean">123450</td></tr>
+            <tr><td class="raw">05-Apr-2024</td><td class="arr">→</td><td class="clean">2024-04-05</td></tr>
+            <tr><td class="raw">20261203</td><td class="arr">→</td><td class="clean">2026-12-03</td></tr>
+            <tr><td class="raw">priya.nair@…</td><td class="arr">→</td><td class="clean">Priya Nair</td></tr>
+            <tr><td class="raw">Apr-24 · May-24 …</td><td class="arr">→</td><td class="clean warn">unpivoted</td></tr>
           </table>
         </div>
         <div class="ep-col core">
           <p class="mono ep-h">CORE</p>
-          <p class="mono core-line">parquet → <b>duckdb</b></p>
-          <p class="mono core-line">kpis: <b>29</b> definitions</p>
-          <div class="checks"><span class="mono">checks</span><b class="mono" id="checks">0/176</b><div class="bar"><i id="checkbar"></i></div></div>
+          <p class="mono core-line">xlsx · csv · json → <b>sqlite</b></p>
+          <p class="mono core-line">kpis: <b>67</b> definitions</p>
+          <div class="checks"><span class="mono">checks</span><b class="mono" id="checks">0/85</b><div class="bar"><i id="checkbar"></i></div></div>
         </div>
         <div class="ep-col">
           <p class="mono ep-h">OUT</p>
           <ul class="outs mono" id="outs">
-            <li>dashboard</li><li>scheduled email</li><li>excel · live formulas</li><li>powerpoint deck</li>
+            <li>pulse · 6 teams</li><li>saved views</li><li>pivot</li><li>ask · ollama → sql</li>
           </ul>
         </div>
       </div>
+      <a class="shot" href="https://eios-cloud.vercel.app/ask"><img src="assets/eios-cloud.webp" width="1280" height="628" loading="lazy" alt="EIOS Cloud Ask page: a local qwen2.5-coder model answers which customers raised the most support tickets and their revenue, with the query plan shown."></a>
     </div>
   </article>
 
@@ -300,7 +308,7 @@
     <li class="rv now">
       <p class="mono when">JUN 2026 — NOW</p>
       <h3>Business Analyst <span>Policybazaar for Business</span></h3>
-      <p>B2B insurance, Gurugram. I manage stakeholders across sales and renewals, run fraud analysis, and build strategies to maximise revenue. I automate the reporting around that work with emailers in Google Apps Script and dashboards that update inside Google Sheets, pulling renewal and booking data from AWS with SQL. I built EIOS, a reporting system that generates every dashboard, email and Excel pack from one set of 29 KPI definitions. I also find new leads for sales, and built PBB Signals, which scrapes the news for IPOs, funding, hiring expansion and CXO changes.</p>
+      <p>B2B insurance, Gurugram. I manage stakeholders across sales and renewals, run fraud analysis, and build strategies to maximise revenue. I automate the reporting around that work with emailers in Google Apps Script and dashboards that update inside Google Sheets, pulling renewal and booking data from AWS with SQL. I built EIOS, a reporting system that generates every dashboard, email and Excel pack from one set of 29 KPI definitions. I also find new leads for sales, and built the news-signals tool that scrapes the news for IPOs, funding, leadership changes and expansion; a general version is now open source as News Signals.</p>
     </li>
     <li class="rv">
       <p class="mono when">APR 2026</p>
@@ -346,7 +354,7 @@
   <div class="foot-row mono">
     <a href="https://github.com/piiuushh">GitHub ↗</a>
     <a href="https://www.linkedin.com/in/piiuushh/">LinkedIn ↗</a>
-    <a href="resume.pdf?v=20261109">Resume ↗</a>
+    <a href="resume.pdf?v=20261203">Resume ↗</a>
     <span class="muted">Hand-written HTML, CSS and JS, no framework. <a href="https://github.com/piiuushh/piiuushh.github.io">Source</a>.</span>
   </div>
 </footer>
