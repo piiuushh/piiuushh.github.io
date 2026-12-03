@@ -34,7 +34,7 @@
     <a href="#work">Work</a>
     <a href="#analysis">Analysis</a>
     <a href="#experience">Experience</a>
-    <a href="resume.pdf?v=20261203b" class="ext">Resume</a>
+    <a href="resume.pdf?v=20261203c" class="ext">Resume</a>
   </nav>
   <p class="status"><i></i>Open to DA / DE roles</p>
 </header>
@@ -61,7 +61,7 @@
         <p>Business analyst at <b>Policybazaar for Business</b>. I work between the data and the people who act on it: stakeholder management, fraud analysis, revenue strategy, and automation. That means emailers in Apps Script, dashboards that update themselves inside Google Sheets, <b>EIOS</b>, which makes every report agree on the same number, and <b>News Signals</b>, which reads the business news each morning and tells sales which companies to call this week.</p>
         <div class="cta">
           <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="resume.pdf?v=20261203b">Resume <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="resume.pdf?v=20261203c">Resume <span aria-hidden="true">↗</span></a>
           <a class="btn" href="mailto:piiyush2004@gmail.com">piiyush2004@gmail.com</a>
         </div>
       </div>
@@ -70,13 +70,13 @@
 
   <figure class="dag-wrap shell rv" aria-label="Diagram of the data flow I work with: sources, transform, serve.">
     <div class="fig-head mono"><span>FIG. 00 · HOW DATA MOVES THROUGH WHAT I BUILD</span><span class="hide-sm" id="coords">X 0000 · Y 0000</span></div>
-    <svg id="dag" role="img" aria-label="Sources (news feeds, Google Sheets, AWS and Azure, users) flow into Python, Apps Script, DuckDB or SQLite, and Postgres, which serve a sales lead sheet, emailers, dashboards and live apps."></svg>
+    <svg id="dag" role="img" aria-label="Sources (news feeds, Google Sheets, AWS and Azure, users) flow into Python, Apps Script, DuckDB and Postgres, which serve a sales lead sheet, emailers, dashboards and live apps."></svg>
     <figcaption class="mono">hover a node to trace its edges</figcaption>
   </figure>
 
   <div class="shell stats">
     <div class="stat rv"><b data-count="650" data-prefix="~">~0</b><span>headlines News Signals reads every morning, from 24 sources</span></div>
-    <div class="stat rv"><b data-count="67">0</b><span>KPI definitions across six teams in EIOS Cloud, one source of truth</span></div>
+    <div class="stat rv"><b data-count="55">0</b><span>KPI definitions across six teams in EIOS Cloud, one source of truth</span></div>
     <div class="stat rv"><b data-count="74">0</b><span>tests gate every Rehaul deploy (25 unit, 49 pgTAP)</span></div>
     <div class="stat rv"><b data-count="0" data-prefix="₹">₹0</b><span>a month to run Rehaul in production</span></div>
   </div>
@@ -158,14 +158,14 @@
       <h3>EIOS Cloud</h3>
       <p class="sub">One definition of every KPI, every report built from it, and questions answered in plain English.</p>
       <p>When the same metric is calculated separately for a dashboard, an email and an Excel pack, the three drift apart. At Policybazaar for Business I built EIOS: it loads hand-maintained Google Sheets into DuckDB, cleans them once, and generates every output from one config of 29 KPI definitions, checked by 176 offline tests. That code stays private.</p>
-      <p><b>EIOS Cloud</b> is the public rebuild, on a fictional company's data and wider in scope. Eight datasets, in the export formats of Excel, Google Sheets, AWS S3 and Azure Blob, are each read as that system writes them, cleaned (every fix is counted and shown), and loaded into one SQLite warehouse with 67 KPI definitions across sales, finance, subscriptions, HR, marketing and support.</p>
+      <p><b>EIOS Cloud</b> is the public rebuild, on a fictional company's data and wider in scope. Eight datasets, in the export formats of Excel, Google Sheets, AWS S3 and Azure Blob, are each read with pandas as that system writes them, cleaned (every fix is counted and shown), and loaded into one DuckDB warehouse with 55 KPI definitions in SQL, across sales, finance, subscriptions, HR, marketing and support.</p>
       <ul class="facts">
-        <li><b>English to SQL with a local model.</b> Ollama, running on the viewer's own machine, turns a question into a query plan constrained by a JSON schema. EIOS compiles it through the KPI definitions, so the answer matches the dashboard. There are no API keys anywhere.</li>
+        <li><b>English to SQL with a local model.</b> Ollama, running on the viewer's own machine, turns a question into a query plan constrained by a JSON schema. Python compiles it into SQL from the KPI definitions, so the answer matches the dashboard. There are no API keys anywhere.</li>
         <li><b>No fan-out.</b> A question across sources, like tickets and revenue per customer, becomes one CTE per source joined on the key.</li>
         <li><b>Aligned periods.</b> Indian fiscal year. "Vs last year" compares the same days, and positions like headcount, MRR and receivables are measured at each month end.</li>
-        <li><b>Read-only by construction.</b> Model-written SQL passes a single-SELECT guard on a <code>query_only</code> connection. 85 offline checks print the values they compare.</li>
+        <li><b>Read-only by construction.</b> The warehouse is a DuckDB file opened read-only, and model-written SQL also passes a single-SELECT guard. 103 pytest checks compare real numbers.</li>
       </ul>
-      <p class="stack mono">TypeScript · Next.js · SQLite (sql.js) · Ollama · SheetJS · Recharts · Vercel</p>
+      <p class="stack mono">Python · pandas · DuckDB · SQL · Matplotlib · FastAPI · Ollama · pytest · Vercel</p>
       <p class="links"><a class="btn primary" href="https://eios-cloud.vercel.app">Open live demo <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/piiuushh/eios-cloud">GitHub <span aria-hidden="true">↗</span></a></p>
     </div>
 
@@ -184,14 +184,14 @@
         </div>
         <div class="ep-col core">
           <p class="mono ep-h">CORE</p>
-          <p class="mono core-line">xlsx · csv · json → <b>sqlite</b></p>
-          <p class="mono core-line">kpis: <b>67</b> definitions</p>
-          <div class="checks"><span class="mono">checks</span><b class="mono" id="checks">0/85</b><div class="bar"><i id="checkbar"></i></div></div>
+          <p class="mono core-line">pandas → <b>duckdb</b></p>
+          <p class="mono core-line">kpis: <b>55</b> definitions</p>
+          <div class="checks"><span class="mono">checks</span><b class="mono" id="checks">0/103</b><div class="bar"><i id="checkbar"></i></div></div>
         </div>
         <div class="ep-col">
           <p class="mono ep-h">OUT</p>
           <ul class="outs mono" id="outs">
-            <li>pulse · 6 teams</li><li>saved views</li><li>pivot</li><li>ask · ollama → sql</li>
+            <li>dashboard · 6 teams</li><li>matplotlib charts</li><li>kpi catalogue</li><li>ask · ollama → sql</li>
           </ul>
         </div>
       </div>
@@ -354,7 +354,7 @@
   <div class="foot-row mono">
     <a href="https://github.com/piiuushh">GitHub ↗</a>
     <a href="https://www.linkedin.com/in/piiuushh/">LinkedIn ↗</a>
-    <a href="resume.pdf?v=20261203b">Resume ↗</a>
+    <a href="resume.pdf?v=20261203c">Resume ↗</a>
     <span class="muted">Hand-written HTML, CSS and JS, no framework. <a href="https://github.com/piiuushh/piiuushh.github.io">Source</a>.</span>
   </div>
 </footer>

@@ -79,7 +79,7 @@
     { id: 'users', c: 0, l: 'Users', s: 'Users', t: 'orders · forms' },
     { id: 'py', c: 1, l: 'Python', s: 'Python', t: 'scrape · clean' },
     { id: 'gas', c: 1, l: 'Apps Script', s: 'Script', t: 'emailers · triggers' },
-    { id: 'duck', c: 1, l: 'DuckDB · SQLite', s: 'SQL', t: 'one KPI config' },
+    { id: 'duck', c: 1, l: 'pandas · DuckDB', s: 'DuckDB', t: 'one KPI config' },
     { id: 'pg', c: 1, l: 'Postgres + RLS', s: 'Postgres', t: 'rules in the DB' },
     { id: 'leads', c: 2, l: 'Lead sheet', s: 'Leads', t: 'for sales' },
     { id: 'mail', c: 2, l: 'Emailers', s: 'Emails', t: 'send themselves' },
@@ -289,7 +289,7 @@
     const root = $('#eiosp'); if (!root) return;
     const rows = $$('#cells tr', root), outs = $$('#outs li', root);
     const ck = $('#checks', root), cb = $('#checkbar', root);
-    const N = 85;
+    const N = 103;
     const final = () => { rows.forEach((r) => r.classList.add('on')); outs.forEach((o) => o.classList.add('on')); ck.textContent = `${N}/${N}`; cb.style.width = '100%'; };
     runner(root, async (sleep) => {
       rows.forEach((r) => r.classList.remove('on')); outs.forEach((o) => o.classList.remove('on'));
